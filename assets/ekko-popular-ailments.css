@@ -1,0 +1,35 @@
+.ekko-popular-ailments-main { width: 100%; }
+.ekko-popular-ailments-main .sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+.ekko-popular-ailments-main .sec-head.text-align-center { justify-content: center; text-align: center; }
+.ekko-popular-ailments-main .sec-head.text-align-right { justify-content: flex-end; text-align: right; }
+.ekko-popular-ailments-main .sec-head-icon { display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; flex-shrink: 0; }
+.ekko-popular-ailments-main .sec-head-icon img { width: 32px; height: 50px; object-fit: contain; }
+.ekko-popular-ailments-main .sec-title { margin: 0; font-size: 40px; line-height: 48px; font-weight: 400; color: #0b0c0a; }
+.ekko-popular-ailments-main .sec-text { width: 100%; }
+
+.ekko-popular-ailments-main .ailments-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+.ekko-popular-ailments-main .ailment-card { display: flex; align-items: center; gap: 16px; min-height: 102px; padding: 16px 8px 16px 16px; background: #fff; border-radius: 8px; text-decoration: none; }
+.ekko-popular-ailments-main .ailment-card--link { transition: box-shadow 0.25s ease, transform 0.25s ease; }
+.ekko-popular-ailments-main .ailment-card--link:hover { box-shadow: 0 8px 20px rgba(11, 12, 10, 0.1); transform: translateY(-2px); }
+.ekko-popular-ailments-main .ailment-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; }
+.ekko-popular-ailments-main .ailment-icon img { width: 32px; height: 32px; object-fit: cover; }
+.ekko-popular-ailments-main .ailment-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ekko-popular-ailments-main .ailment-title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #0b0c0a; }
+.ekko-popular-ailments-main .ailment-count { display: flex; align-items: center; gap: 4px; }
+.ekko-popular-ailments-main .ailment-count-icon { flex-shrink: 0; color: #7d5c4e; }
+.ekko-popular-ailments-main .ailment-count-text { font-size: 12px; line-height: 20px; font-weight: 500; color: #7d5c4e; }
+.ekko-popular-ailments-main .ailment-card--view-all { justify-content: center; text-align: center; background: #4b544a; }
+.ekko-popular-ailments-main .ailment-card--view-all .ailment-view-all-label { font-size: 16px; line-height: 24px; font-weight: 600; color: #fff; }
+.ekko-popular-ailments-main .ailment-card--view-all:hover { background: #3c443b; }
+
+@media screen and (max-width: 989px) {
+.ekko-popular-ailments-main .ailments-row { grid-template-columns: repeat(3, 1fr); }
+}
+@media screen and (max-width: 749px) {
+.ekko-popular-ailments-main .sec-head { margin-bottom: 16px; }
+.ekko-popular-ailments-main .sec-head-icon { width: 40px; height: 40px; }
+.ekko-popular-ailments-main .sec-head-icon img { width: 24px; height: 38px; }
+.ekko-popular-ailments-main .sec-title { font-size: 28px; line-height: 34px; }
+.ekko-popular-ailments-main .ailments-row { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.ekko-popular-ailments-main .ailment-card { min-height: 88px; gap: 12px; padding: 12px; }
+}

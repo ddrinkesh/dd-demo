@@ -1,0 +1,320 @@
+{{ 'ekko-popular-ailments.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} {
+      margin-top: {{ section.settings.margin_top }}px;
+      margin-bottom: {{ section.settings.margin_bottom }}px;
+    }
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  @media screen and (max-width: 749px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobi }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobi }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="section-{{ section.id }} section-{{ section.id }}-padding section-{{ section.id }}-margin color-{{ section.settings.color_scheme }} gradient section-main-box ekko-popular-ailments-main">
+  <div class="page-width">
+
+    {% if section.settings.heading != blank or section.settings.sec_text != blank %}
+      <div class="sec-head text-align-{{ section.settings.text_align }} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+
+        {%- if section.settings.heading_icon != blank -%}
+          <span class="sec-head-icon">
+            {{
+              section.settings.heading_icon
+              | image_url: width: 120
+              | image_tag: loading: 'lazy', widths: '60, 120', alt: section.settings.heading | strip_html | escape
+            }}
+          </span>
+        {%- endif -%}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="sec-title">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.sec_text != blank %}
+          <div class="sec-text">{{ section.settings.sec_text }}</div>
+        {% endif %}
+
+      </div>
+    {% endif %}
+
+    {% if section.blocks.size > 0 or section.settings.view_all_label != blank %}
+      <div class="ailments-row">
+
+        {% for block in section.blocks %}
+          {%- liquid
+            assign tag = 'div'
+            if block.settings.link != blank
+              assign tag = 'a'
+            endif
+          -%}
+          <{{ tag }}
+            class="ailment-card{% if block.settings.link != blank %} ailment-card--link{% endif %}"
+            {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% endif %}
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.icon != blank -%}
+              <span class="ailment-icon">
+                {{
+                  block.settings.icon
+                  | image_url: width: 64
+                  | image_tag: loading: 'lazy', widths: '32, 64', alt: block.settings.title | strip_html | escape
+                }}
+              </span>
+            {%- endif -%}
+            <div class="ailment-info">
+              {%- if block.settings.title != blank -%}
+                <p class="ailment-title">{{ block.settings.title }}</p>
+              {%- endif -%}
+              {%- if block.settings.count_text != blank -%}
+                <div class="ailment-count">
+                  <svg class="ailment-count-icon" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M14 4V2H6v2H4v18h16V4h-6zm-4 11H8v-2h2v-2h2v2h2v2h-2v2h-2v-2z"/>
+                  </svg>
+                  <span class="ailment-count-text">{{ block.settings.count_text }}</span>
+                </div>
+              {%- endif -%}
+            </div>
+          </{{ tag }}>
+        {% endfor %}
+
+        {%- if section.settings.view_all_label != blank -%}
+          <a
+            class="ailment-card ailment-card--view-all"
+            {% if section.settings.view_all_link == blank %}role="link" aria-disabled="true"{% else %}href="{{ section.settings.view_all_link }}"{% endif %}
+          >
+            <span class="ailment-view-all-label">{{ section.settings.view_all_label | escape }}</span>
+          </a>
+        {%- endif -%}
+
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ekko Popular Ailments",
+  "class": "ekko-popular-ailments-wrapper",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "background-1"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "heading_icon",
+      "label": "Heading icon"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Popular Ailments"
+    },
+    {
+      "type": "richtext",
+      "id": "sec_text",
+      "label": "Content"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "View All Card"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all label",
+      "default": "View all Ailments"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View all link"
+    },
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Margin Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Section Settings For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobi",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobi",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 25
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ailment",
+      "name": "Ailment",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Title",
+          "default": "Headache"
+        },
+        {
+          "type": "text",
+          "id": "count_text",
+          "label": "Remedies count",
+          "default": "112 remedies"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ekko Popular Ailments",
+      "blocks": [
+        {
+          "type": "ailment",
+          "settings": {
+            "title": "Headache",
+            "count_text": "112 remedies"
+          }
+        },
+        {
+          "type": "ailment",
+          "settings": {
+            "title": "Anxiety",
+            "count_text": "112 remedies"
+          }
+        },
+        {
+          "type": "ailment",
+          "settings": {
+            "title": "Insomnia",
+            "count_text": "112 remedies"
+          }
+        },
+        {
+          "type": "ailment",
+          "settings": {
+            "title": "Cold & Flu",
+            "count_text": "112 remedies"
+          }
+        },
+        {
+          "type": "ailment",
+          "settings": {
+            "title": "Allergies",
+            "count_text": "112 remedies"
+          }
+        },
+        {
+          "type": "ailment",
+          "settings": {
+            "title": "Joint Pain",
+            "count_text": "112 remedies"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
